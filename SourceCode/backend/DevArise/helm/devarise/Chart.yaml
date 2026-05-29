@@ -1,0 +1,12 @@
+apiVersion: v2
+name: devarise
+description: Devarise Trading Platform - Market Data Worker and related services
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - trading
+  - market-data
+  - k3s
+maintainers:
+  - name: Devarise Team

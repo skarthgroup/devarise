@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: devarise-postgres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: devarise_backtesting
+    ports:
+      - "5432:5432"
+    volumes:
+      - devarise_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  devarise_postgres_data:
+

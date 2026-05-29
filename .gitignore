@@ -1,0 +1,62 @@
+# Visual Studio IDE
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+out/
+publish/
+
+# .NET
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Temp Office/Excel lock files
+~$*
+
+# Rider IDE
+.idea/
+*.sln.iml
+
+# JetBrains
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# npm / Node
+node_modules/
+dist/
+.next/
+.nuxt/
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Docker
+*.dockerenv
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml
+TestResults/

@@ -1,0 +1,28 @@
+{{- if .Values.marketDataWorker.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "devarise.fullname" . }}-marketdata-config
+  labels:
+    {{- include "devarise.labels" . | nindent 4 }}
+    app.kubernetes.io/component: marketdata-worker
+data:
+  appsettings.json: |
+    {
+      "Logging": {
+        "LogLevel": {
+          "Default": "Information",
+          "Microsoft.Hosting.Lifetime": "Information"
+        }
+      },
+      "ConnectionStrings": {
+        "Redis": "{{ if .Values.redis.external }}{{ .Values.redis.host }}{{ else }}{{ include "devarise.fullname" . }}-redis{{ end }}:{{ .Values.redis.port }}"
+      },
+      "MarketDataWorker": {
+        "PublishTicks": {{ .Values.marketDataWorker.config.publishTicks | quote }},
+        "PublishCandles": {{ .Values.marketDataWorker.config.publishCandles | quote }},
+        "ZerodhaInstrumentTokens": {{ toJson .Values.marketDataWorker.config.zerodhaInstrumentTokens }},
+        "DhanInstrumentTokens": {{ toJson .Values.marketDataWorker.config.dhanInstrumentTokens }}
+      }
+    }
+{{- end }}

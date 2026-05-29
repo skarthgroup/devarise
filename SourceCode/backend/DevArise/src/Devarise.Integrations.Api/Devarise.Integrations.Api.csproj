@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Devarise.Integrations.Api</RootNamespace>
+    <UserSecretsId>dotnet-Devarise.Integrations.Api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tech.Zerodha.KiteConnect" Version="4.3.0" />
+  </ItemGroup>
+
+</Project>

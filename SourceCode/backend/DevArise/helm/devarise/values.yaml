@@ -1,0 +1,50 @@
+# Default values for devarise.
+# Deploy with: helm install devarise ./helm/devarise -f values.yaml
+
+# Global settings
+global:
+  imageRegistry: ""
+
+# Market Data Worker
+marketDataWorker:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: devarise/marketdataworker
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8080
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 256Mi
+  # Configuration (non-sensitive)
+  config:
+    publishTicks: true
+    publishCandles: true
+    zerodhaInstrumentTokens: ["256265"]
+    dhanInstrumentTokens: []
+
+# Redis - use external or in-cluster
+redis:
+  # Set to false and enabled: true to deploy Redis in-cluster
+  external: true
+  enabled: false
+  host: "redis"
+  port: 6379
+  # Optional: use Redis with auth (set via --set redis.password=xxx)
+  password: ""
+
+# Secrets - set via helm install --set or -f values-secret.yaml (do not commit)
+# helm install devarise ./helm/devarise --set zerodha.apiKey=xxx --set zerodha.accessToken=xxx
+zerodha:
+  apiKey: ""
+  accessToken: ""
+
+dhan:
+  accessToken: ""
